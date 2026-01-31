@@ -55,6 +55,35 @@ For a custom Kyber.dll module, or one you compiled yourself, or to manually upda
 
 Note: this guide assumes you are running as root, if you are running as a standard user, a `sudo` command must be placed before every `docker` command.
 
+## Creating and Loading a Plugin
+
+Kyber server plugins are files added to the server that look like `example.kbplugin`
+
+The file extension `.kbplugin` is really just a renamed `.zip` file and thus can be opened by any program that can handle zip files (I personally recommend the program 7-Zip for this task). The structure of a `.kbplugin` is as follows:
+
+```
+example-plugin/
+├── common/
+├── server/
+└── plugin.json
+```
+This is an example of what the `plugin.json` file should look like:
+```
+{
+    "name": "MyPlugin",
+    "author": "LevelDreadnought"
+}
+```
+The `name` field should match the file name of the plugin and the `author` can be anything you want. The `server` folder contains a file with a manditory filename `__init__.lua` which is the main lua script the server will run and is **required**. It is the only `.lua` file required in the plugin. Other lua files referenced by `__init__.lua` can also be placed in this directory. The `common` folder holds additional `lua` libraries that can be refrenced by the main `__init__.lua` script.
+
+To load a plugin on your server, you first want to create a new directory where that plugin will be placed and then transfer the plugin (i.e. `example.kbplugin`) to that directory. In order have your server detect and load plugins, the following environment variables **must** be set when creating your server with the `docker run` command:
+
+```
+-e KYBER_SERVER_PLUGINS_PATH="/mnt/battlefront/plugins"
+-v "/path/to/your/pluginfolder/:/mnt/battlefront/plugins"
+```
+After those variables are set and you run your server, you should see an entry both in the console and in the server log indicating your plugin loaded successfully.
+
 # Dedicated Server Logs
 
 For additional troubleshooting, dedicated server logs are located at the following directory inside the docker container: `/root/.local/share/maxima/wine/prefix/drive_c/users/root/AppData/Roaming/ArmchairDevelopers/Kyber/Logs/`
