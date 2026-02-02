@@ -14,9 +14,9 @@ Before going further in this guide, please read and follow the steps in the offi
 
 This section will discuss how to set up plugins for your dedicated server and how to update to the latest Kyber.dll file.
 
-Before getting into how to set up and manage plugins, I would encourage you to update the Kyber.dll file to the latest version that includes support for many additional plugin features. There are two methods to do this; either automatically via setting an additional environment variable when the container is created, or manually via docker commands. Note: if you are using a custom Kyber.dll, or one you compiled from source yourself, or wish to update the Kyber.dll of an existing docker container, you must update the container’s dll using the manual method. 
+Before getting into how to set up and manage plugins, I would **highly encourage** you to update the Kyber.dll file to the latest version that includes support for many additional plugin features. There are three methods to do this; either automatically via setting an additional environment variable when the container is created, using my custom kyber-updater cli tool, or manually via docker commands. Note: if you are using a custom Kyber.dll, or one you compiled from source yourself, or wish to update the Kyber.dll of an existing docker container, you must update the container’s dll using the manual or cli tool method. 
 
-## Automatic Update Method (may not work currently)
+## Automatic Update Method (**does not work currently**)
 
 To pull the newest Kyber.dll module from the official source directly, set an environment variable in your `docker run` command as follows: `KYBER_MODULE_CHANNEL=ver/beta10` . This will automatically update the Kyber.dll module when creating a new server container.
 
@@ -32,11 +32,10 @@ If setting the environment variable doesn’t work properly, an alternative meth
 3. To get the module to download, just join any server and the new Kyber.dll will be automatically pulled  
 4. Locate the new Kyber.dll file in `C:\ProgramData\Kyber\Module` and transfer it to your server host
 
-## Bash Script Update Method
+## Kyber-Updater CLI Tool Method
 
-You can use the `kyber-updater bash` script I made to automatically update the kyber.dll module in your server. (This is essentially an automated version of the manual update method below and requires having the new Kyber.dll file)
-
-The script can be found on the Kyber discord and on my GitHub. Important: make sure you run the script **in the same directory** as your new Kyber.dll file and that your docker container is running. The standard way to run the script is `./kyber-updater.sh -c container_name` and you can also run `./kyber-updater.sh --help` for a list of additional options and how to use them.
+You can use the `kyber-updater` cli tool I made to automatically update the `Kyber.dll` module in your server. It either automatically downloads and installs the latest `Kyber.dll` file or installs a Kyber.dll file you provide yourself (this is essentially an automated version of the manual update method below).
+The tool and detailed usage instructions (as well as examples) can be found on my GitHub [here](https://github.com/LevelDreadnought/kyber-tools/tree/main). 
 
 ## Manual Update Method
 
